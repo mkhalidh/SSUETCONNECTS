@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { AVATAR_URL } from "../../constants/common";
-import { BLOG_IMAGE_ENDPOINT } from "../../constants/routes";
 import { PRIMARY } from "../../constants/theme";
 import { Post } from "../../types/types";
 import CategoryBtn from "./CategoryBtn";
@@ -16,7 +15,11 @@ const HorizontalCard = ({ data }: IProps) => {
                 <div
                     className="bg-gray-500 h-[300px]   md:w-[35%] lg:w-[40%] md:h-auto bg-no-repeat bg-cover bg-center rounded-md"
                     style={{
-                        backgroundImage: `url( ${BLOG_IMAGE_ENDPOINT}${data.imageName})`,
+                        backgroundImage: `url(${
+                            data.imageName?.startsWith("http")
+                                ? data.imageName
+                                : "/default.jpg"
+                        })`,
                     }}
                 ></div>
                 <div className="px-4 py-2 md:px-8  bg-gray-50 flex-1 flex flex-col items-start">

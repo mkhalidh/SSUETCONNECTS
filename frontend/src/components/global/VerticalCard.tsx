@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import moment from "moment";
 import { Link } from "react-router-dom";
 import { AVATAR_URL } from "../../constants/common";
-import { BLOG_IMAGE_ENDPOINT, STORY } from "../../constants/routes";
+import { STORY } from "../../constants/routes";
 import { PRIMARY } from "../../constants/theme";
 import { Post } from "../../types/types";
 import CategoryBtn from "./CategoryBtn";
@@ -26,7 +26,11 @@ const VerticalCard = ({ data }: IProps) => {
                     <img
                         alt="blog_image"
                         className="hover:scale-110  transition duration-200 h-[200px] sm:h-[300px] object-cover w-full rounded-lg "
-                        src={BLOG_IMAGE_ENDPOINT + data?.imageName}
+                        src={
+                            data?.imageName?.startsWith("http")
+                                ? data.imageName
+                                : "/default.jpg"
+                        }
                     />
                     <div className=" px-3 pt-4 pb-2">
                         <div className=" flex flex-col items-start ">

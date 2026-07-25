@@ -10,9 +10,10 @@ import Upload from "../../components/global/Upload";
 import { ERR_MSG, POST_PUBLISHED } from "../../constants/common";
 import {
     CREATE_POST_ENDPOINT,
-    UPLOAD_IMAGE_POST_ENDPOINT,
+    UPDATE_POST_ENDPOINT,
 } from "../../constants/routes";
 import { validateStoryUploadForm } from "../../helpers/validateFormData";
+import { uploadToCloudinary } from "../../utils/uploadToCloudinary";
 import { useAppDispatch, useAppSelector } from "../../redux/app/hooks";
 import {
     getCategory,
@@ -107,18 +108,18 @@ const Write = () => {
 
                 /* @DESC::  Update with image */
                 if (data?.id && storyImage !== null) {
-                    let form = new FormData();
-                    form.append("image", storyImage);
+                    const secureUrl = await uploadToCloudinary(storyImage);
 
-                    await axios.post(
-                        `${UPLOAD_IMAGE_POST_ENDPOINT}/${data.id}`,
-
-                        form,
-                        {
-                            headers: {
-                                "Content-Type": "multipart/form-data",
+                    await axios.put(
+                        `${UPDATE_POST_ENDPOINT}/${data.id}`,
+                        JSON.stringify({
+                            title: title,
+                            content: content,
+                            imageName: secureUrl,
+                            category: {
+                                categoryId: categoryId,
                             },
-                        }
+                        })
                     );
                 }
                 toast.success(POST_PUBLISHED);

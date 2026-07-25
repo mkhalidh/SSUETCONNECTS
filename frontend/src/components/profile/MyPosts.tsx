@@ -2,12 +2,11 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { ERR_MSG } from "../../constants/common";
 import {
-    BLOG_IMAGE_ENDPOINT,
     DELETE_POST_ENDPOINT,
     UPDATE_POST_ENDPOINT,
-    UPLOAD_IMAGE_POST_ENDPOINT,
 } from "../../constants/routes";
 import { validateStoryUploadForm } from "../../helpers/validateFormData";
+import { uploadToCloudinary } from "../../utils/uploadToCloudinary";
 import { useAppDispatch, useAppSelector } from "../../redux/app/hooks";
 import {
     getCategory,
@@ -77,7 +76,9 @@ const MyPosts = () => {
     const handleUpdate = (data: Post) => {
         setUpdatePostData(data);
         setCategoryId(data.category.categoryId);
-        setPreview(BLOG_IMAGE_ENDPOINT + data.imageName);
+        setPreview(
+            data.imageName?.startsWith("http") ? data.imageName : "/default.jpg"
+        );
         setTitle(data.title);
         setEditorContent(data.content);
     };
@@ -158,19 +159,7 @@ const MyPosts = () => {
                     reqData.imageName = updatePostData.imageName;
                 }
                 if (storyImage !== null && preview) {
-                    let form = new FormData();
-                    form.append("image", storyImage);
-
-                    await axios.post(
-                        `${UPLOAD_IMAGE_POST_ENDPOINT}/${updatePostData.id}`,
-
-                        form,
-                        {
-                            headers: {
-                                "Content-Type": "multipart/form-data",
-                            },
-                        }
-                    );
+                    reqData.imageName = await uploadToCloudinary(storyImage);
                 } else if (storyImage === null && preview === "") {
                     reqData.imageName = "default.jpg";
                 }
