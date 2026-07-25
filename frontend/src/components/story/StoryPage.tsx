@@ -180,7 +180,11 @@ const StoryPage = ({ data, loading, error, setData, user }: IProps) => {
                 </h1>
                 <div className="w-full bg-gray-500">
                     <img
-                        src={BLOG_IMAGE_ENDPOINT + data.imageName}
+                        src={
+                            data.imageName?.startsWith("http")
+                                ? data.imageName
+                                : BLOG_IMAGE_ENDPOINT + data.imageName
+                        }
                         alt={data.title}
                         className="object-cover w-full h-[55vh]"
                     />

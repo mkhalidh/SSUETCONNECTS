@@ -34,7 +34,11 @@ const MoreFromAuthor = ({ data }: IProps) => {
                     </Link>
                 </div>
                 <img
-                    src={BLOG_IMAGE_ENDPOINT + data.imageName}
+                    src={
+                        data.imageName?.startsWith("http")
+                            ? data.imageName
+                            : BLOG_IMAGE_ENDPOINT + data.imageName
+                    }
                     className=" w-16 h-16 sm:w-18 sm:h-18 lg:w-16 lg:h-16 object-cover "
                     alt={data.title}
                 />

@@ -20,7 +20,9 @@ const RecommendedCard = ({ data }: IProps) => {
                 className="bg-gray-500 h-[250px]   md:w-[35%] lg:w-[40%] md:h-auto bg-no-repeat bg-cover bg-center rounded-md"
                 style={{
                     backgroundImage: `url(${
-                        BLOG_IMAGE_ENDPOINT + data?.imageName
+                        data?.imageName?.startsWith("http")
+                            ? data.imageName
+                            : BLOG_IMAGE_ENDPOINT + data?.imageName
                     }) `,
                 }}
             ></div>
